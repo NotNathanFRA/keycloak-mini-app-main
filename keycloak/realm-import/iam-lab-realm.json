@@ -1,0 +1,61 @@
+{
+  "realm": "iam-lab",
+  "enabled": true,
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "clients": [
+    {
+      "clientId": "mini-app",
+      "name": "Mini App IAM",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "mini-app-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:3000"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:3000/*"
+      }
+    }
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "student"
+      },
+      {
+        "name": "iam-lab"
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "student",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "Student",
+      "email": "student@example.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "student123!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "student",
+        "iam-lab"
+      ]
+    }
+  ]
+}

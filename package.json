@@ -1,0 +1,26 @@
+{
+  "name": "keycloak-mini-app",
+  "version": "1.0.0",
+  "description": "Mini application IAM Dockerisée pour TP Keycloak",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "express",
+    "keycloak",
+    "oidc",
+    "iam",
+    "teaching"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "openid-client": "^5.7.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.1"
+  }
+}
